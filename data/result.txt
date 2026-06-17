@@ -1,0 +1,151 @@
+PS C:\Users\nikod\Documents\GitHub\airlines-chat-assistant
+> python -m airline_chatbot.ingestion.cli run-all --verbose
+[fetch] Ryanair: https://www.ryanair.com/pl/pl/przydatne-informacje/centrum-pomocy/warunki-i-postanowienia/termsandconditionsar_368204930 status=200 bytes=38746
+[fetch] Ryanair: https://help.ryanair.com/hc/pl/sections/12489178346129-Zasady-przewozu-baga%C5%BCu status=200 bytes=246216
+[fetch] Ryanair: https://help.ryanair.com/hc/pl/sections/12488859020049-Odprawa status=200 bytes=238109
+[fetch] Ryanair: https://help.ryanair.com/hc/pl/sections/12488903024145-Dokumenty-podr%C3%B3%C5%BCne status=200 bytes=239759
+[fetch] Ryanair: https://help.ryanair.com/hc/pl/sections/12488602662545-Prawa-pasa%C5%BCera-wed%C5%82ug-rozporz%C4%85dzenia-UE-261 status=200 bytes=240163
+[fetch] Ryanair: https://help.ryanair.com/hc/pl/categories/12489466690833-Pomoc-specjalna status=200 bytes=327470
+[fetch] Ryanair: https://help.ryanair.com/hc/pl/sections/12503179588113-Podr%C3%B3%C5%BC-z-dzie%C4%87mi status=200 bytes=255854
+[fetch] Ryanair: https://help.ryanair.com/hc/pl/categories/12488669481233-Zmiany-rezerwacji status=200 bytes=285876
+[fetch] Ryanair: https://help.ryanair.com/hc/pl/categories/38653074432913-Cyfrowa-karta-pok%C5%82adowa status=200 bytes=249662
+[fetch] Ryanair: https://help.ryanair.com/hc/pl/articles/12889174472721-Czego-potrzebuj%C4%99-do-odprawy status=200 bytes=220773
+[fetch] Wizz Air: https://www.wizzair.com/pl-pl/legal/ogolne-warunki-przewozu-pasazerow-i-bagazu status=200 bytes=1315269
+[fetch] Wizz Air: https://www.wizzair.com/cms/api/docs/default-source/downloadable-documents/general-conditions-of-carriage/gcc-wah/gcc-wah-1-march-2023/wah_gcc__1st-of-july-2020_pl_rev_e85bde52-1787-4421-8a0b-f040e23c877c.pdf status=200 bytes=535448
+[fetch] Wizz Air: https://www.wizzair.com/cms/api/docs/default-source/downloadable-documents/auto-check-in-terms-and-conditions-v1-1final_pl_pl.pdf status=200 bytes=138615
+[fetch] Wizz Air: https://www.wizzair.com/pl-pl/centrum-pomocy/informacje-o-rezerwacji-i-uslugi/bagaz/limit-bagazu/bagaz-rejestrowany status=200 bytes=1407112
+[fetch] Wizz Air: https://www.wizzair.com/pl-pl/centrum-pomocy/odprawa-i-wejscie-na-poklad/odprawa/proces-odprawy status=200 bytes=1419855
+[fetch] Wizz Air: https://www.wizzair.com/pl-pl/centrum-pomocy/odprawa-i-wejscie-na-poklad/odprawa/godziny-odprawy-i-nadawania-bagazu status=200 bytes=1434858
+[fetch] Wizz Air: https://www.wizzair.com/pl-pl/centrum-pomocy/odprawa-i-wejscie-na-poklad/odprawa/problemy-z-odprawa status=200 bytes=1415554
+[fetch] Wizz Air: https://www.wizzair.com/pl-pl/centrum-pomocy/modyfikacja-rezerwacji/anuluj-lot/anuluj-swoj-lot status=200 bytes=1424428
+[fetch] Wizz Air: https://www.wizzair.com/pl-pl/centrum-pomocy/opoznienie-anulowanie-i-zwrot-pieniedzy status=200 bytes=1421205
+[fetch] Wizz Air: https://www.wizzair.com/pl-pl/centrum-pomocy/opoznienie-anulowanie-i-zwrot-pieniedzy/zwrot-srodkow status=200 bytes=1369489
+[fetch] Wizz Air: https://www.wizzair.com/pl-pl/centrum-pomocy/modyfikacja-rezerwacji/zmiany-miejsc-i-innych-uslug/dodawanie-bagazu status=200 bytes=1375478
+[fetch] LOT: https://www.lot.com/pl/pl/regulacje/ogolne-warunki-przewozu status=200 bytes=1262606
+[fetch] LOT: https://www.lot.com/pl/pl/regulacje/odpowiedzialnosc-przewoznika-lotniczego-za-pasazerow-i-ich-bagaz status=200 bytes=1207034
+[fetch] LOT: https://www.lot.com/pl/pl/regulacje/prawa-pasazera-w-przypadku-nieregularnosci status=200 bytes=1238981
+[fetch] LOT: https://www.lot.com/pl/pl/regulacje/regulamin-swiadczenia-uslug-droga-elektroniczna status=200 bytes=1222884
+[fetch] LOT: https://www.lot.com/pl/pl/regulacje/regulamin-swiadczenia-uslug-droga-elektroniczna/zalacznik-warunki-zakupu-elektronicznego-biletu-lotniczego status=200 bytes=1223188
+[fetch] LOT: https://www.lot.com/pl/pl/regulacje/regulamin-swiadczenia-uslug-droga-elektroniczna/zalacznik-warunki-uslug-dodatkowych-lot status=200 bytes=1227087
+[fetch] LOT: https://www.lot.com/pl/pl/regulacje/partnerzy-code-share status=200 bytes=1210920
+[fetch] LOT: https://www.lot.com/pl/pl/regulacje/warunki-swiadczenia-uslugi-wi-fi-i-tresci-rozrywkowych-viasat-na-pokladzie status=200 bytes=1226130
+[fetch] Lufthansa: https://www.lufthansa.com/pl/pl/terms-and-conditions-lh status=200 bytes=143065
+[fetch] Lufthansa: https://www.lufthansa.com/pl/pl/carry-on-baggage status=200 bytes=134400
+[fetch] Lufthansa: https://www.lufthansa.com/pl/pl/prepare-for-your-trip/baggage/baggage-conditions.html status=200 bytes=55649
+[fetch] Lufthansa: https://www.lufthansa.com/pl/pl/baggage status=200 bytes=111264
+[fetch] Lufthansa: https://www.lufthansa.com/pl/pl/sports-baggage status=200 bytes=105586
+[fetch] Lufthansa: https://www.lufthansa.com/pl/pl/accessible-travel status=200 bytes=80728
+[fetch] Lufthansa: https://www.lufthansa.com/pl/pl/passengers-using-wheelchairs status=200 bytes=84795
+[fetch] Lufthansa: https://www.lufthansa.com/pl/pl/travelling-with-special-requirements status=200 bytes=76668
+[fetch] Lufthansa: https://www.lufthansa.com/pl/pl/common/seatreservation-condtions/seat-reservations status=200 bytes=84405
+[fetch] Enter Air: https://fly.enterair.pl/wp-content/uploads/owp-regulations/Enter%20Air%20Og%C3%B3lne%20Warunki%20przewozu%20marzec%202024.pdf status=200 bytes=392129
+[fetch] Enter Air: https://fly.enterair.pl/wp-content/uploads/owp-regulations/zalacznik-I-wykaz-przedmiotow-zabronionych-do-przewozu-w-bagazu-kabinowym-i-rejestrowanym.pdf status=200 bytes=111365
+[fetch] Enter Air: https://fly.enterair.pl/wp-content/uploads/owp-regulations/zalacznik-II.pdf status=200 bytes=305112
+Ignoring wrong pointing object 6 0 (offset 0)
+Ignoring wrong pointing object 8 0 (offset 0)
+Ignoring wrong pointing object 10 0 (offset 0)
+Ignoring wrong pointing object 12 0 (offset 0)
+Ignoring wrong pointing object 14 0 (offset 0)
+Ignoring wrong pointing object 16 0 (offset 0)
+Ignoring wrong pointing object 18 0 (offset 0)
+Ignoring wrong pointing object 20 0 (offset 0)
+[fetch] Enter Air: https://fly.enterair.pl/wp-content/uploads/owp-regulations/zalacznik-III-tabela-oplat-dodatkowych.pdf status=200 bytes=196393
+[fetch] Enter Air: https://fly.enterair.pl/wp-content/uploads/owp-regulations/REGULAMIN_SWIADCZENIA_USLUGI_ZAKUPU_ELEKTRONICZNEGO_BILETU_LOTNICZEGO_PRZEZ_ENTER_AIR.pdf status=200 bytes=196452
+[fetch] Enter Air: https://fly.enterair.pl/wp-content/uploads/owp-regulations/MEDIF-formularz.pdf status=200 bytes=453787
+[fetch] Enter Air: https://help.enterair.pl/faq-bagaz/ status=200 bytes=312992
+[fetch] Enter Air: https://help.enterair.pl/faq-odprawa/ status=200 bytes=69594
+[fetch] Enter Air: https://help.enterair.pl/faq-ograniczona-mobilnosc/ status=200 bytes=69977
+[fetch] Enter Air: https://help.enterair.pl/faq-przewoz-zwierzat/ status=200 bytes=58760
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/legal/conditions-carriage status=200 bytes=850692
+[fetch] KLM Royal Dutch Airlines: https://www.klm.com/information/legal/conditions-carriage status=200 bytes=814569
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/legal/special-conditions status=200 bytes=367632
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/legal/air-carrier-liability status=200 bytes=398638
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/legal/passenger-rights status=200 bytes=466301
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/legal/extra-options status=200 bytes=397866
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/legal/extra-options/extra-baggage status=200 bytes=463615
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/baggage/hand-baggage-allowance status=200 bytes=469147
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/baggage/checked-baggage-allowance status=200 bytes=476167
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/baggage/extra-oversized-overweight-baggage status=200 bytes=437570
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/baggage/special-baggage status=200 bytes=607423
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/baggage/restricted-items-hand-baggage status=200 bytes=545285
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/baggage/restricted-items-checked-baggage status=200 bytes=489614
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/assistance-health status=200 bytes=415228
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/assistance-health/mobility-assistance status=200 bytes=418611
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/assistance-health/own-wheelchair status=200 bytes=447126
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/assistance-health/medicines-medical-equipment status=200 bytes=437498
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/assistance-health/medical-clearance status=200 bytes=396433
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/assistance-health/children-travelling-alone status=200 bytes=450550
+[fetch] KLM Royal Dutch Airlines: https://www.klm.pl/information/assistance-health/service-dog status=200 bytes=488260
+[clean] Enter Air: enter_air_additional_fees_pl_pdf
+[clean] Enter Air: enter_air_animals_help_pl_html
+[clean] Enter Air: enter_air_baggage_help_pl_html
+[clean] Enter Air: enter_air_checkin_help_pl_html
+[clean] Enter Air: enter_air_electronic_ticket_terms_pl_pdf
+[clean] Enter Air: enter_air_general_conditions_pl_pdf
+[clean] Enter Air: enter_air_iata_dgr_pl_pdf
+[clean] Enter Air: enter_air_medif_form_pl_pdf
+[clean] Enter Air: enter_air_prohibited_items_pl_pdf
+[clean] Enter Air: enter_air_special_assistance_help_pl_html
+[clean] KLM Royal Dutch Airlines: klm_air_carrier_liability_pl_html
+[clean] KLM Royal Dutch Airlines: klm_assistance_and_health_pl_html
+[clean] KLM Royal Dutch Airlines: klm_checked_baggage_allowance_pl_html
+[clean] KLM Royal Dutch Airlines: klm_extra_baggage_terms_pl_html
+[clean] KLM Royal Dutch Airlines: klm_extra_options_terms_pl_html
+[clean] KLM Royal Dutch Airlines: klm_extra_oversized_overweight_baggage_pl_html
+[clean] KLM Royal Dutch Airlines: klm_general_conditions_en_html
+[clean] KLM Royal Dutch Airlines: klm_general_conditions_pl_html
+[clean] KLM Royal Dutch Airlines: klm_hand_baggage_allowance_pl_html
+[clean] KLM Royal Dutch Airlines: klm_medical_clearance_pl_html
+[clean] KLM Royal Dutch Airlines: klm_medical_equipment_pl_html
+[clean] KLM Royal Dutch Airlines: klm_mobility_assistance_pl_html
+[clean] KLM Royal Dutch Airlines: klm_own_wheelchair_pl_html
+[clean] KLM Royal Dutch Airlines: klm_passenger_rights_pl_html
+[clean] KLM Royal Dutch Airlines: klm_restricted_checked_baggage_items_pl_html
+[clean] KLM Royal Dutch Airlines: klm_restricted_hand_baggage_items_pl_html
+[clean] KLM Royal Dutch Airlines: klm_service_dog_pl_html
+[clean] KLM Royal Dutch Airlines: klm_special_baggage_pl_html
+[clean] KLM Royal Dutch Airlines: klm_special_conditions_pl_html
+[clean] KLM Royal Dutch Airlines: klm_unaccompanied_minors_pl_html
+[clean] LOT: lot_additional_services_terms_pl_html
+[clean] LOT: lot_carrier_liability_pl_html
+[clean] LOT: lot_codeshare_baggage_rules_pl_html
+[clean] LOT: lot_electronic_services_terms_pl_html
+[clean] LOT: lot_electronic_ticket_purchase_terms_pl_html
+[clean] LOT: lot_general_conditions_pl_html
+[clean] LOT: lot_passenger_rights_irregularities_pl_html
+[clean] LOT: lot_wifi_terms_pl_html
+[clean] Lufthansa: lufthansa_accessible_travel_pl_html
+[clean] Lufthansa: lufthansa_baggage_conditions_pl_html
+[clean] Lufthansa: lufthansa_baggage_information_pl_html
+[clean] Lufthansa: lufthansa_carry_on_baggage_pl_html
+[clean] Lufthansa: lufthansa_general_conditions_pl_html
+[clean] Lufthansa: lufthansa_seat_reservation_terms_pl_html
+[clean] Lufthansa: lufthansa_special_requirements_pl_html
+[clean] Lufthansa: lufthansa_sports_baggage_pl_html
+[clean] Lufthansa: lufthansa_wheelchair_passengers_pl_html
+[clean] Ryanair: ryanair_baggage_rules_pl_html
+[clean] Ryanair: ryanair_booking_changes_pl_html
+[clean] Ryanair: ryanair_checkin_documents_article_pl_html
+[clean] Ryanair: ryanair_checkin_rules_pl_html
+[clean] Ryanair: ryanair_children_travel_pl_html
+[clean] Ryanair: ryanair_digital_boarding_pass_pl_html
+[clean] Ryanair: ryanair_eu261_passenger_rights_pl_html
+[clean][skip] Ryanair:ryanair_general_terms_pl_html reason=too_short
+[clean] Ryanair: ryanair_special_assistance_pl_html
+[clean] Ryanair: ryanair_travel_documents_pl_html
+[clean] Wizz Air: wizzair_add_baggage_pl_html
+[clean] Wizz Air: wizzair_auto_checkin_terms_pl_pdf
+[clean] Wizz Air: wizzair_cancel_flight_pl_html
+[clean] Wizz Air: wizzair_checked_baggage_pl_html
+[clean] Wizz Air: wizzair_checkin_problems_pl_html
+[clean] Wizz Air: wizzair_checkin_process_pl_html
+[clean] Wizz Air: wizzair_checkin_times_pl_html
+[clean] Wizz Air: wizzair_disruptions_refunds_pl_html
+[clean] Wizz Air: wizzair_general_conditions_pl_html
+[clean] Wizz Air: wizzair_general_conditions_pl_pdf
+[clean] Wizz Air: wizzair_refunds_pl_html
+[fetch] processed=68 written=136 skipped=0 failed=0 report=data\raw\fetch_report.json
+[clean] processed=67 written=134 skipped=1 failed=0 report=data\processed\clean_report.json
+[index] upserted_documents=67 deleted_documents=1 upserted_chunks=1281
+[run-all] report=data\processed\pipeline_run_report.json
+PS C:\Users\nikod\Documents\GitHub\airlines-chat-assistant

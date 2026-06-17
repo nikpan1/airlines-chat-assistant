@@ -62,7 +62,7 @@ def _create_chat_service() -> Any:
 def main() -> None:
     st.set_page_config(page_title="Airline Chat Assistant", page_icon="✈️")
     st.title("Airline Chat Assistant")
-    st.caption("RAG MVP: odpowiedzi na podstawie regulaminu Ryanair")
+    st.caption("RAG MVP: odpowiedzi na podstawie regulaminów najpopularniejszych linii lotniczych w Polsce")
 
     try:
         chat_service = _create_chat_service()
@@ -78,7 +78,7 @@ def main() -> None:
             if message["role"] == "assistant":
                 _render_citations(message.get("citations", []))
 
-    question = st.chat_input("Zadaj pytanie o regulamin Ryanair")
+    question = st.chat_input("Zadaj pytanie o regulamin jakiejś linii lotniczej")
     if not question:
         return
 

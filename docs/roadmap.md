@@ -34,7 +34,6 @@ Reranking: Zastosowanie modelu Rerankera (np. Cohere Rerank lub cross-encoder) n
 Tool Calling / Function Calling: Możliwość wywoływania zewnętrznych narzędzi przez model. Przykładowo, "Kalkulator Opcji" – jeśli użytkownik poda wymiary walizki (np. 55x40x20 cm), model może użyć narzędzia (skryptu Python), aby upewnić się na 100%, czy wymiary mieszczą się w limitach danej linii, zamiast polegać tylko na analizie semantycznej.
 
 2. Plan Wykonania (Roadmapa POC)
-Projekt najlepiej podzielić na kilkudniowe lub tygodniowe iteracje (sprinty).
 
 Faza 1: Pozyskiwanie danych i przygotowanie bazy
 Scraping: Napisanie skryptów (np. z użyciem BeautifulSoup, Playwright lub LangChain DocumentLoaders) do pobrania regulaminów Ryanair, Wizz Air, LOT, Lufthansa, Enter Air i KLM.

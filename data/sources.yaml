@@ -1,0 +1,576 @@
+sources:
+  # ============================================================
+  # RYANAIR
+  # ============================================================
+
+  - id: "ryanair_general_terms_pl_html"
+    airline_name: "Ryanair"
+    source_url: "https://www.ryanair.com/pl/pl/przydatne-informacje/centrum-pomocy/warunki-i-postanowienia/termsandconditionsar_368204930"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Ogólne warunki przewozu. Możliwy WAF lub Cloudflare."
+
+  - id: "ryanair_baggage_rules_pl_html"
+    airline_name: "Ryanair"
+    source_url: "https://help.ryanair.com/hc/pl/sections/12489178346129-Zasady-przewozu-baga%C5%BCu"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Zasady przewozu bagażu podręcznego i rejestrowanego."
+
+  - id: "ryanair_checkin_rules_pl_html"
+    airline_name: "Ryanair"
+    source_url: "https://help.ryanair.com/hc/pl/sections/12488859020049-Odprawa"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Odprawa online, mobilna i lotniskowa."
+
+  - id: "ryanair_travel_documents_pl_html"
+    airline_name: "Ryanair"
+    source_url: "https://help.ryanair.com/hc/pl/sections/12488903024145-Dokumenty-podr%C3%B3%C5%BCne"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Dokumenty podróżne, paszporty, dowody osobiste i wizy."
+
+  - id: "ryanair_eu261_passenger_rights_pl_html"
+    airline_name: "Ryanair"
+    source_url: "https://help.ryanair.com/hc/pl/sections/12488602662545-Prawa-pasa%C5%BCera-wed%C5%82ug-rozporz%C4%85dzenia-UE-261"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Prawa pasażera przy opóźnieniu, odwołaniu lotu i odmowie wejścia na pokład."
+
+  - id: "ryanair_special_assistance_pl_html"
+    airline_name: "Ryanair"
+    source_url: "https://help.ryanair.com/hc/pl/categories/12489466690833-Pomoc-specjalna"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Pomoc dla pasażerów o ograniczonej mobilności i wymagania medyczne."
+
+  - id: "ryanair_children_travel_pl_html"
+    airline_name: "Ryanair"
+    source_url: "https://help.ryanair.com/hc/pl/sections/12503179588113-Podr%C3%B3%C5%BC-z-dzie%C4%87mi"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Podróże z niemowlętami i dziećmi."
+
+  - id: "ryanair_booking_changes_pl_html"
+    airline_name: "Ryanair"
+    source_url: "https://help.ryanair.com/hc/pl/categories/12488669481233-Zmiany-rezerwacji"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Zmiany lotu, danych pasażera i usług dodatkowych."
+
+  - id: "ryanair_digital_boarding_pass_pl_html"
+    airline_name: "Ryanair"
+    source_url: "https://help.ryanair.com/hc/pl/categories/38653074432913-Cyfrowa-karta-pok%C5%82adowa"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Zasady korzystania z cyfrowej karty pokładowej."
+
+  - id: "ryanair_checkin_documents_article_pl_html"
+    airline_name: "Ryanair"
+    source_url: "https://help.ryanair.com/hc/pl/articles/12889174472721-Czego-potrzebuj%C4%99-do-odprawy"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Wymagane dokumenty podczas odprawy."
+
+  # ============================================================
+  # WIZZ AIR
+  # ============================================================
+
+  - id: "wizzair_general_conditions_pl_html"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/pl-pl/legal/ogolne-warunki-przewozu-pasazerow-i-bagazu"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Ogólne warunki przewozu pasażerów i bagażu."
+
+  - id: "wizzair_general_conditions_pl_pdf"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/cms/api/docs/default-source/downloadable-documents/general-conditions-of-carriage/gcc-wah/gcc-wah-1-march-2023/wah_gcc__1st-of-july-2020_pl_rev_e85bde52-1787-4421-8a0b-f040e23c877c.pdf"
+    source_type: "pdf"
+    language: "pl"
+    enabled: true
+    notes: "Statyczny PDF OWP jako fallback dla HTML."
+
+  - id: "wizzair_auto_checkin_terms_pl_pdf"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/cms/api/docs/default-source/downloadable-documents/auto-check-in-terms-and-conditions-v1-1final_pl_pl.pdf"
+    source_type: "pdf"
+    language: "pl"
+    enabled: true
+    notes: "Warunki usługi automatycznej odprawy."
+
+  - id: "wizzair_checked_baggage_pl_html"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/pl-pl/centrum-pomocy/informacje-o-rezerwacji-i-uslugi/bagaz/limit-bagazu/bagaz-rejestrowany"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Bagaż rejestrowany, limity oraz liczba sztuk."
+
+  - id: "wizzair_checkin_process_pl_html"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/pl-pl/centrum-pomocy/odprawa-i-wejscie-na-poklad/odprawa/proces-odprawy"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Proces odprawy online i lotniskowej."
+
+  - id: "wizzair_checkin_times_pl_html"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/pl-pl/centrum-pomocy/odprawa-i-wejscie-na-poklad/odprawa/godziny-odprawy-i-nadawania-bagazu"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Godziny odprawy i nadawania bagażu."
+
+  - id: "wizzair_checkin_problems_pl_html"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/pl-pl/centrum-pomocy/odprawa-i-wejscie-na-poklad/odprawa/problemy-z-odprawa"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Problemy z odprawą i kartą pokładową."
+
+  - id: "wizzair_cancel_flight_pl_html"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/pl-pl/centrum-pomocy/modyfikacja-rezerwacji/anuluj-lot/anuluj-swoj-lot"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Dobrowolne anulowanie lotu i zasady zwrotu."
+
+  - id: "wizzair_disruptions_refunds_pl_html"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/pl-pl/centrum-pomocy/opoznienie-anulowanie-i-zwrot-pieniedzy"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Opóźnienia, odwołania, odszkodowania i zwroty."
+
+  - id: "wizzair_refunds_pl_html"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/pl-pl/centrum-pomocy/opoznienie-anulowanie-i-zwrot-pieniedzy/zwrot-srodkow"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Warunki zwrotów środków."
+
+  - id: "wizzair_add_baggage_pl_html"
+    airline_name: "Wizz Air"
+    source_url: "https://www.wizzair.com/pl-pl/centrum-pomocy/modyfikacja-rezerwacji/zmiany-miejsc-i-innych-uslug/dodawanie-bagazu"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Dokupowanie bagażu po utworzeniu rezerwacji."
+
+  # ============================================================
+  # LOT
+  # ============================================================
+
+  - id: "lot_general_conditions_pl_html"
+    airline_name: "LOT"
+    source_url: "https://www.lot.com/pl/pl/regulacje/ogolne-warunki-przewozu"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Ogólne warunki przewozu pasażerów i bagażu."
+
+  - id: "lot_carrier_liability_pl_html"
+    airline_name: "LOT"
+    source_url: "https://www.lot.com/pl/pl/regulacje/odpowiedzialnosc-przewoznika-lotniczego-za-pasazerow-i-ich-bagaz"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Odpowiedzialność przewoźnika za pasażera i bagaż."
+
+  - id: "lot_passenger_rights_irregularities_pl_html"
+    airline_name: "LOT"
+    source_url: "https://www.lot.com/pl/pl/regulacje/prawa-pasazera-w-przypadku-nieregularnosci"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Prawa pasażera zgodnie z rozporządzeniem UE 261/2004."
+
+  - id: "lot_electronic_services_terms_pl_html"
+    airline_name: "LOT"
+    source_url: "https://www.lot.com/pl/pl/regulacje/regulamin-swiadczenia-uslug-droga-elektroniczna"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Regulamin usług elektronicznych LOT."
+
+  - id: "lot_electronic_ticket_purchase_terms_pl_html"
+    airline_name: "LOT"
+    source_url: "https://www.lot.com/pl/pl/regulacje/regulamin-swiadczenia-uslug-droga-elektroniczna/zalacznik-warunki-zakupu-elektronicznego-biletu-lotniczego"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Warunki zakupu elektronicznego biletu lotniczego."
+
+  - id: "lot_additional_services_terms_pl_html"
+    airline_name: "LOT"
+    source_url: "https://www.lot.com/pl/pl/regulacje/regulamin-swiadczenia-uslug-droga-elektroniczna/zalacznik-warunki-uslug-dodatkowych-lot"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Warunki korzystania z usług dodatkowych LOT."
+
+  - id: "lot_codeshare_baggage_rules_pl_html"
+    airline_name: "LOT"
+    source_url: "https://www.lot.com/pl/pl/regulacje/partnerzy-code-share"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Limity bagażu dla partnerów code-share."
+
+  - id: "lot_wifi_terms_pl_html"
+    airline_name: "LOT"
+    source_url: "https://www.lot.com/pl/pl/regulacje/warunki-swiadczenia-uslugi-wi-fi-i-tresci-rozrywkowych-viasat-na-pokladzie"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Warunki usługi Wi-Fi i treści rozrywkowych na pokładzie."
+
+  # ============================================================
+  # LUFTHANSA
+  # ============================================================
+
+  - id: "lufthansa_general_conditions_pl_html"
+    airline_name: "Lufthansa"
+    source_url: "https://www.lufthansa.com/pl/pl/terms-and-conditions-lh"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Ogólne warunki przewozu Lufthansa."
+
+  - id: "lufthansa_general_conditions_legacy_pl_pdf"
+    airline_name: "Lufthansa"
+    source_url: "https://www.lufthansa.com/content/dam/lh/documents/common/terms-and-conditions/terms-of-service/lufthansa-abb-03-2022-pl.pdf"
+    source_type: "pdf"
+    language: "pl"
+    enabled: false
+    notes: "Starszy PDF OWP zachowany wyłącznie jako fallback historyczny."
+
+  - id: "lufthansa_carry_on_baggage_pl_html"
+    airline_name: "Lufthansa"
+    source_url: "https://www.lufthansa.com/pl/pl/carry-on-baggage"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Bagaż podręczny, limity wymiarów i wagi."
+
+  - id: "lufthansa_baggage_conditions_pl_html"
+    airline_name: "Lufthansa"
+    source_url: "https://www.lufthansa.com/pl/pl/prepare-for-your-trip/baggage/baggage-conditions.html"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Warunki zakupu dodatkowego bagażu."
+
+  - id: "lufthansa_baggage_information_pl_html"
+    airline_name: "Lufthansa"
+    source_url: "https://www.lufthansa.com/pl/pl/baggage"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Główna sekcja informacji bagażowych."
+
+  - id: "lufthansa_sports_baggage_pl_html"
+    airline_name: "Lufthansa"
+    source_url: "https://www.lufthansa.com/pl/pl/sports-baggage"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Bagaż sportowy, instrumenty i bagaż specjalny."
+
+  - id: "lufthansa_accessible_travel_pl_html"
+    airline_name: "Lufthansa"
+    source_url: "https://www.lufthansa.com/pl/pl/accessible-travel"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Podróż bez barier i pomoc dla pasażerów z ograniczoną mobilnością."
+
+  - id: "lufthansa_wheelchair_passengers_pl_html"
+    airline_name: "Lufthansa"
+    source_url: "https://www.lufthansa.com/pl/pl/passengers-using-wheelchairs"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Zasady podróży z własnym wózkiem inwalidzkim."
+
+  - id: "lufthansa_special_requirements_pl_html"
+    airline_name: "Lufthansa"
+    source_url: "https://www.lufthansa.com/pl/pl/travelling-with-special-requirements"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Podróż pasażerów o specjalnych wymaganiach zdrowotnych i mobilnościowych."
+
+  - id: "lufthansa_seat_reservation_terms_pl_html"
+    airline_name: "Lufthansa"
+    source_url: "https://www.lufthansa.com/pl/pl/common/seatreservation-condtions/seat-reservations"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Zasady rezerwacji miejsc."
+
+  # ============================================================
+  # ENTER AIR
+  # ============================================================
+
+  - id: "enter_air_general_conditions_pl_pdf"
+    airline_name: "Enter Air"
+    source_url: "https://fly.enterair.pl/wp-content/uploads/owp-regulations/Enter%20Air%20Og%C3%B3lne%20Warunki%20przewozu%20marzec%202024.pdf"
+    source_type: "pdf"
+    language: "pl"
+    enabled: true
+    notes: "Ogólne warunki przewozu."
+
+  - id: "enter_air_prohibited_items_pl_pdf"
+    airline_name: "Enter Air"
+    source_url: "https://fly.enterair.pl/wp-content/uploads/owp-regulations/zalacznik-I-wykaz-przedmiotow-zabronionych-do-przewozu-w-bagazu-kabinowym-i-rejestrowanym.pdf"
+    source_type: "pdf"
+    language: "pl"
+    enabled: true
+    notes: "Załącznik I: przedmioty zabronione w bagażu kabinowym i rejestrowanym."
+
+  - id: "enter_air_iata_dgr_pl_pdf"
+    airline_name: "Enter Air"
+    source_url: "https://fly.enterair.pl/wp-content/uploads/owp-regulations/zalacznik-II.pdf"
+    source_type: "pdf"
+    language: "pl"
+    enabled: true
+    notes: "Załącznik II: materiały niebezpieczne i regulacje IATA DGR."
+
+  - id: "enter_air_additional_fees_pl_pdf"
+    airline_name: "Enter Air"
+    source_url: "https://fly.enterair.pl/wp-content/uploads/owp-regulations/zalacznik-III-tabela-oplat-dodatkowych.pdf"
+    source_type: "pdf"
+    language: "pl"
+    enabled: true
+    notes: "Załącznik III: tabela opłat dodatkowych."
+
+  - id: "enter_air_electronic_ticket_terms_pl_pdf"
+    airline_name: "Enter Air"
+    source_url: "https://fly.enterair.pl/wp-content/uploads/owp-regulations/REGULAMIN_SWIADCZENIA_USLUGI_ZAKUPU_ELEKTRONICZNEGO_BILETU_LOTNICZEGO_PRZEZ_ENTER_AIR.pdf"
+    source_type: "pdf"
+    language: "pl"
+    enabled: true
+    notes: "Regulamin zakupu elektronicznego biletu lotniczego."
+
+  - id: "enter_air_medif_form_pl_pdf"
+    airline_name: "Enter Air"
+    source_url: "https://fly.enterair.pl/wp-content/uploads/owp-regulations/MEDIF-formularz.pdf"
+    source_type: "pdf"
+    language: "pl"
+    enabled: true
+    notes: "Formularz MEDIF dla pasażerów wymagających szczególnej opieki."
+
+  - id: "enter_air_baggage_help_pl_html"
+    airline_name: "Enter Air"
+    source_url: "https://help.enterair.pl/faq-bagaz/"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Informacje o bagażu."
+
+  - id: "enter_air_checkin_help_pl_html"
+    airline_name: "Enter Air"
+    source_url: "https://help.enterair.pl/faq-odprawa/"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Informacje o odprawie."
+
+  - id: "enter_air_special_assistance_help_pl_html"
+    airline_name: "Enter Air"
+    source_url: "https://help.enterair.pl/faq-ograniczona-mobilnosc/"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Pomoc dla pasażerów o ograniczonej mobilności."
+
+  - id: "enter_air_animals_help_pl_html"
+    airline_name: "Enter Air"
+    source_url: "https://help.enterair.pl/faq-przewoz-zwierzat/"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Warunki przewozu zwierząt."
+
+  # ============================================================
+  # KLM ROYAL DUTCH AIRLINES
+  # ============================================================
+
+  - id: "klm_general_conditions_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/legal/conditions-carriage"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Ogólne warunki przewozu pasażerów i bagażu."
+
+  - id: "klm_general_conditions_en_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.com/information/legal/conditions-carriage"
+    source_type: "html"
+    language: "en"
+    enabled: true
+    notes: "Angielski fallback dla ogólnych warunków przewozu."
+
+  - id: "klm_special_conditions_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/legal/special-conditions"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Warunki specjalne obowiązujące w kraju lub regionie."
+
+  - id: "klm_air_carrier_liability_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/legal/air-carrier-liability"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Odpowiedzialność za opóźnienie, szkody osobowe i bagaż."
+
+  - id: "klm_passenger_rights_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/legal/passenger-rights"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Pomoc i rekompensata zgodnie z UE 261/2004."
+
+  - id: "klm_extra_options_terms_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/legal/extra-options"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Warunki zakupu opcji dodatkowych."
+
+  - id: "klm_extra_baggage_terms_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/legal/extra-options/extra-baggage"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Warunki zakupu dodatkowego bagażu."
+
+  - id: "klm_hand_baggage_allowance_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/baggage/hand-baggage-allowance"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Limity bagażu podręcznego według klasy i taryfy."
+
+  - id: "klm_checked_baggage_allowance_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/baggage/checked-baggage-allowance"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Limity bagażu rejestrowanego według klasy i taryfy."
+
+  - id: "klm_extra_oversized_overweight_baggage_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/baggage/extra-oversized-overweight-baggage"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Dodatkowy, nadwymiarowy i ciężki bagaż."
+
+  - id: "klm_special_baggage_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/baggage/special-baggage"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Sprzęt sportowy, instrumenty muzyczne i bagaż specjalny."
+
+  - id: "klm_restricted_hand_baggage_items_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/baggage/restricted-items-hand-baggage"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Ograniczenia i zakazy dotyczące bagażu podręcznego."
+
+  - id: "klm_restricted_checked_baggage_items_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/baggage/restricted-items-checked-baggage"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Ograniczenia i zakazy dotyczące bagażu rejestrowanego."
+
+  - id: "klm_assistance_and_health_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/assistance-health"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Główna sekcja pomocy specjalnej i zdrowia."
+
+  - id: "klm_mobility_assistance_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/assistance-health/mobility-assistance"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Pomoc w poruszaniu się i asysta lotniskowa."
+
+  - id: "klm_own_wheelchair_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/assistance-health/own-wheelchair"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Przewóz własnego wózka inwalidzkiego."
+
+  - id: "klm_medical_equipment_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/assistance-health/medicines-medical-equipment"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Leki, tlenoterapia i sprzęt medyczny."
+
+  - id: "klm_medical_clearance_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/assistance-health/medical-clearance"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Pozwolenie medyczne wymagane w określonych sytuacjach."
+
+  - id: "klm_unaccompanied_minors_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/assistance-health/children-travelling-alone"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Usługa dla dzieci podróżujących bez opieki."
+
+  - id: "klm_service_dog_pl_html"
+    airline_name: "KLM Royal Dutch Airlines"
+    source_url: "https://www.klm.pl/information/assistance-health/service-dog"
+    source_type: "html"
+    language: "pl"
+    enabled: true
+    notes: "Podróż z wyszkolonym psem asystującym."

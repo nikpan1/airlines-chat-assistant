@@ -9,3 +9,12 @@
 /src/airline_chatbot/rag/__pycache__
 /src/airline_chatbot/services/__pycache__
 /apps/streamlit_app/__pycache__
+/src/airline_chatbot/__pycache__
+/src/airline_chatbot/ingestion/__pycache__
+/src/airline_chatbot/ingestion/cleaners/__pycache__
+/src/airline_chatbot/ingestion/fetchers/__pycache__
+
+/data/processed/
+/data/raw/
+/tests/__pycache__
+/src/airline_chatbot.egg-info

@@ -16,6 +16,15 @@ class Settings:
     chunk_overlap: int = 150
     top_k: int = 4
     score_threshold: float = 0.35
+    data_sources_file: str = "data/sources.yaml"
+    raw_data_dir: str = "data/raw"
+    processed_data_dir: str = "data/processed"
+    ingest_timeout_seconds: int = 20
+    ingest_max_retries: int = 2
+    ingest_playwright_timeout_ms: int = 45000
+    ingest_playwright_headless: bool = True
+    ingest_playwright_locale: str = "pl-PL"
+    ingest_playwright_browser: str = "chromium"
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -31,6 +40,20 @@ class Settings:
         chunk_overlap = _read_int("CHUNK_OVERLAP", default=150)
         top_k = _read_int("TOP_K", default=4)
         score_threshold = _read_float("SCORE_THRESHOLD", default=0.35)
+        ingest_timeout_seconds = _read_int("INGEST_TIMEOUT_SECONDS", default=20)
+        ingest_max_retries = _read_int("INGEST_MAX_RETRIES", default=2)
+        ingest_playwright_timeout_ms = _read_int(
+            "INGEST_PLAYWRIGHT_TIMEOUT_MS", default=45000
+        )
+        ingest_playwright_headless = _read_bool(
+            "INGEST_PLAYWRIGHT_HEADLESS", default=True
+        )
+        ingest_playwright_locale = os.getenv(
+            "INGEST_PLAYWRIGHT_LOCALE", "pl-PL"
+        ).strip()
+        ingest_playwright_browser = (
+            os.getenv("INGEST_PLAYWRIGHT_BROWSER", "chromium").strip().lower()
+        )
 
         if chunk_size <= 0:
             raise ValueError("CHUNK_SIZE must be greater than 0")
@@ -40,6 +63,18 @@ class Settings:
             raise ValueError("CHUNK_OVERLAP must be smaller than CHUNK_SIZE")
         if top_k <= 0:
             raise ValueError("TOP_K must be greater than 0")
+        if ingest_timeout_seconds <= 0:
+            raise ValueError("INGEST_TIMEOUT_SECONDS must be greater than 0")
+        if ingest_max_retries < 0:
+            raise ValueError("INGEST_MAX_RETRIES cannot be negative")
+        if ingest_playwright_timeout_ms <= 0:
+            raise ValueError("INGEST_PLAYWRIGHT_TIMEOUT_MS must be greater than 0")
+        if not ingest_playwright_locale:
+            raise ValueError("INGEST_PLAYWRIGHT_LOCALE cannot be empty")
+        if ingest_playwright_browser not in {"chromium", "firefox", "webkit"}:
+            raise ValueError(
+                "INGEST_PLAYWRIGHT_BROWSER must be one of: chromium, firefox, webkit"
+            )
 
         return cls(
             openai_api_key=openai_api_key,
@@ -55,6 +90,19 @@ class Settings:
             chunk_overlap=chunk_overlap,
             top_k=top_k,
             score_threshold=score_threshold,
+            data_sources_file=os.getenv(
+                "DATA_SOURCES_FILE", "data/sources.yaml"
+            ).strip(),
+            raw_data_dir=os.getenv("RAW_DATA_DIR", "data/raw").strip(),
+            processed_data_dir=os.getenv(
+                "PROCESSED_DATA_DIR", "data/processed"
+            ).strip(),
+            ingest_timeout_seconds=ingest_timeout_seconds,
+            ingest_max_retries=ingest_max_retries,
+            ingest_playwright_timeout_ms=ingest_playwright_timeout_ms,
+            ingest_playwright_headless=ingest_playwright_headless,
+            ingest_playwright_locale=ingest_playwright_locale,
+            ingest_playwright_browser=ingest_playwright_browser,
         )
 
 
@@ -78,6 +126,20 @@ def _read_float(name: str, default: float) -> float:
         return float(raw_value)
     except ValueError as exc:
         raise ValueError(f"{name} must be a float") from exc
+
+
+def _read_bool(name: str, default: bool) -> bool:
+    raw_value = os.getenv(name)
+    if raw_value is None or raw_value.strip() == "":
+        return default
+
+    normalized = raw_value.strip().lower()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+
+    raise ValueError(f"{name} must be a boolean (true/false)")
 
 
 def _load_dotenv_file(env_path: str = ".env") -> None:
