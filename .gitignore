@@ -1,0 +1,11 @@
+/.ruff_cache
+/__pycache__
+/.chroma
+
+.env
+/*.egg-info
+/src/airline_chatbot/domain/__pycache__
+/src/airline_chatbot/providers/__pycache__
+/src/airline_chatbot/rag/__pycache__
+/src/airline_chatbot/services/__pycache__
+/apps/streamlit_app/__pycache__

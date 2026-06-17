@@ -1,0 +1,98 @@
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Settings:
+    openai_api_key: str
+    llm_provider: str = "openai"
+    openai_chat_model: str = "gpt-4o-mini"
+    openai_embedding_model: str = "text-embedding-3-small"
+    chroma_persist_dir: str = ".chroma"
+    chroma_collection: str = "airline_rules"
+    chunk_size: int = 1000
+    chunk_overlap: int = 150
+    top_k: int = 4
+    score_threshold: float = 0.35
+
+    @classmethod
+    def from_env(cls) -> "Settings":
+        _load_dotenv_file()
+
+        llm_provider = os.getenv("LLM_PROVIDER", "openai").strip().lower()
+        openai_api_key = os.getenv("OPENAI_API_KEY", "").strip()
+
+        if llm_provider == "openai" and not openai_api_key:
+            raise ValueError("OPENAI_API_KEY is required when LLM_PROVIDER=openai")
+
+        chunk_size = _read_int("CHUNK_SIZE", default=1000)
+        chunk_overlap = _read_int("CHUNK_OVERLAP", default=150)
+        top_k = _read_int("TOP_K", default=4)
+        score_threshold = _read_float("SCORE_THRESHOLD", default=0.35)
+
+        if chunk_size <= 0:
+            raise ValueError("CHUNK_SIZE must be greater than 0")
+        if chunk_overlap < 0:
+            raise ValueError("CHUNK_OVERLAP cannot be negative")
+        if chunk_overlap >= chunk_size:
+            raise ValueError("CHUNK_OVERLAP must be smaller than CHUNK_SIZE")
+        if top_k <= 0:
+            raise ValueError("TOP_K must be greater than 0")
+
+        return cls(
+            openai_api_key=openai_api_key,
+            llm_provider=llm_provider,
+            openai_chat_model=os.getenv("OPENAI_CHAT_MODEL", "gpt-4o-mini").strip(),
+            openai_embedding_model=os.getenv(
+                "OPENAI_EMBEDDING_MODEL",
+                "text-embedding-3-small",
+            ).strip(),
+            chroma_persist_dir=os.getenv("CHROMA_PERSIST_DIR", ".chroma").strip(),
+            chroma_collection=os.getenv("CHROMA_COLLECTION", "airline_rules").strip(),
+            chunk_size=chunk_size,
+            chunk_overlap=chunk_overlap,
+            top_k=top_k,
+            score_threshold=score_threshold,
+        )
+
+
+def _read_int(name: str, default: int) -> int:
+    raw_value = os.getenv(name)
+    if raw_value is None or raw_value.strip() == "":
+        return default
+
+    try:
+        return int(raw_value)
+    except ValueError as exc:
+        raise ValueError(f"{name} must be an integer") from exc
+
+
+def _read_float(name: str, default: float) -> float:
+    raw_value = os.getenv(name)
+    if raw_value is None or raw_value.strip() == "":
+        return default
+
+    try:
+        return float(raw_value)
+    except ValueError as exc:
+        raise ValueError(f"{name} must be a float") from exc
+
+
+def _load_dotenv_file(env_path: str = ".env") -> None:
+    if not os.path.exists(env_path):
+        return
+
+    with open(env_path, "r", encoding="utf-8") as env_file:
+        for line in env_file:
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or "=" not in stripped:
+                continue
+
+            key, value = stripped.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+
+            if key and key not in os.environ:
+                os.environ[key] = value

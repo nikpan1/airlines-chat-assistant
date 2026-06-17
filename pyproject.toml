@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airline-chatbot"
+version = "0.1.0"
+description = "MVP chatbot with Streamlit, OpenAI and RAG"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "streamlit>=1.36.0",
+  "openai>=1.40.0",
+  "httpx<0.28",
+  "chromadb>=0.5.5",
+  "python-dotenv>=1.0.1",
+  "numpy>=1.26.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "ruff>=0.5.5"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
