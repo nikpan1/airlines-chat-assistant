@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-import importlib
 from typing import Any
+
+import chromadb
 
 from airline_chatbot.config import Settings
 from airline_chatbot.domain.models import RetrievedChunk
@@ -87,11 +88,4 @@ def _distance_to_score(distance: float) -> float:
 
 
 def _create_chroma_client(persist_dir: str) -> Any:
-    try:
-        chromadb_module = importlib.import_module("chromadb")
-    except ModuleNotFoundError as exc:
-        raise RuntimeError(
-            "chromadb package is not installed. Install dependencies with `pip install -e .`",
-        ) from exc
-
-    return chromadb_module.PersistentClient(path=persist_dir)
+    return chromadb.PersistentClient(path=persist_dir)

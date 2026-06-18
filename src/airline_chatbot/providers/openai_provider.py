@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-import importlib
 from typing import Any
+
+from openai import OpenAI
 
 from airline_chatbot.config import Settings
 from airline_chatbot.providers.base import EmbeddingProvider, LLMProvider, ProviderError
@@ -10,15 +11,6 @@ from airline_chatbot.providers.base import EmbeddingProvider, LLMProvider, Provi
 class OpenAIProvider(LLMProvider, EmbeddingProvider):
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
-
-        try:
-            openai_module = importlib.import_module("openai")
-        except ModuleNotFoundError as exc:
-            raise ProviderError(
-                "OpenAI package is not installed. Install dependencies with `pip install -e .`",
-            ) from exc
-
-        OpenAI = getattr(openai_module, "OpenAI")
         self._client: Any = OpenAI(api_key=settings.openai_api_key)
 
     def generate_answer(
@@ -43,7 +35,7 @@ class OpenAIProvider(LLMProvider, EmbeddingProvider):
             return content.strip()
         except ProviderError:
             raise
-        except Exception as exc:  # pragma: no cover - depends on network/API
+        except Exception as exc:
             raise ProviderError(f"OpenAI chat request failed: {exc}") from exc
 
     def embed_texts(self, texts: list[str]) -> list[list[float]]:
@@ -56,7 +48,7 @@ class OpenAIProvider(LLMProvider, EmbeddingProvider):
                 input=texts,
             )
             return [item.embedding for item in response.data]
-        except Exception as exc:  # pragma: no cover - depends on network/API
+        except Exception as exc:
             raise ProviderError(f"OpenAI embeddings request failed: {exc}") from exc
 
     def embed_query(self, text: str) -> list[float]:

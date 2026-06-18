@@ -1,30 +1,18 @@
 from __future__ import annotations
 
-import sys
-import importlib
-from pathlib import Path
 from typing import Any
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
-SRC_DIR = ROOT_DIR / "src"
+import streamlit as st
 
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
-
-st = importlib.import_module("streamlit")
-
-Settings = importlib.import_module("airline_chatbot.config").Settings
-providers_factory = importlib.import_module("airline_chatbot.providers.factory")
-ChromaIndexer = importlib.import_module("airline_chatbot.rag.indexer").ChromaIndexer
-RagPipeline = importlib.import_module("airline_chatbot.rag.pipeline").RagPipeline
-ChromaRetriever = importlib.import_module(
-    "airline_chatbot.rag.retriever"
-).ChromaRetriever
-ChatService = importlib.import_module(
-    "airline_chatbot.services.chat_service"
-).ChatService
-create_embedding_provider = providers_factory.create_embedding_provider
-create_llm_provider = providers_factory.create_llm_provider
+from airline_chatbot.config import Settings
+from airline_chatbot.providers.factory import (
+    create_embedding_provider,
+    create_llm_provider,
+)
+from airline_chatbot.rag.indexer import ChromaIndexer
+from airline_chatbot.rag.pipeline import RagPipeline
+from airline_chatbot.rag.retriever import ChromaRetriever
+from airline_chatbot.services.chat_service import ChatService
 
 
 def _render_citations(citations: list[dict[str, Any]]) -> None:
@@ -62,7 +50,9 @@ def _create_chat_service() -> Any:
 def main() -> None:
     st.set_page_config(page_title="Airline Chat Assistant", page_icon="✈️")
     st.title("Airline Chat Assistant")
-    st.caption("RAG MVP: odpowiedzi na podstawie regulaminów najpopularniejszych linii lotniczych w Polsce")
+    st.caption(
+        "RAG MVP: odpowiedzi na podstawie regulaminów najpopularniejszych linii lotniczych w Polsce"
+    )
 
     try:
         chat_service = _create_chat_service()

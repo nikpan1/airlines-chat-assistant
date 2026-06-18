@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 import hashlib
-import importlib
 import json
 from pathlib import Path
 from typing import Any
+
+import chromadb
 
 from airline_chatbot.config import Settings
 from airline_chatbot.ingestion.models import SourceDocument
@@ -199,14 +200,7 @@ class ChromaIndexer:
 
 
 def _create_chroma_client(persist_dir: str) -> Any:
-    try:
-        chromadb_module = importlib.import_module("chromadb")
-    except ModuleNotFoundError as exc:
-        raise RuntimeError(
-            "chromadb package is not installed. Install dependencies with `pip install -e .`",
-        ) from exc
-
-    return chromadb_module.PersistentClient(path=persist_dir)
+    return chromadb.PersistentClient(path=persist_dir)
 
 
 def _sha256(text: str) -> str:
