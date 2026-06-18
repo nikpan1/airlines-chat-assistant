@@ -15,9 +15,9 @@ class ChatService:
         question: str,
         chat_history: Sequence[Mapping[str, Any]] | None = None,
     ) -> dict[str, Any]:
-        _ = _normalize_chat_history(chat_history)
+        normalized_chat_history = _normalize_chat_history(chat_history)
 
-        result = self._pipeline.run(question)
+        result = self._pipeline.run(question, chat_history=normalized_chat_history)
         return {
             "role": "assistant",
             "content": result.answer,

@@ -1,5 +1,3 @@
-Na podstawie poniższego opisu zdefiniuj konkretne funkcjonalności oraz plan wykonania wskazanego czatu:
-
 Airline Chatbot — asystent pasażera linii lotniczych oparty o RAG
 
 1. Opis projektu

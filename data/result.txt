@@ -1,4 +1,3 @@
-PS C:\Users\nikod\Documents\GitHub\airlines-chat-assistant
 > python -m airline_chatbot.ingestion.cli run-all --verbose
 [fetch] Ryanair: https://www.ryanair.com/pl/pl/przydatne-informacje/centrum-pomocy/warunki-i-postanowienia/termsandconditionsar_368204930 status=200 bytes=38746
 [fetch] Ryanair: https://help.ryanair.com/hc/pl/sections/12489178346129-Zasady-przewozu-baga%C5%BCu status=200 bytes=246216
@@ -148,4 +147,3 @@ Ignoring wrong pointing object 20 0 (offset 0)
 [clean] processed=67 written=134 skipped=1 failed=0 report=data\processed\clean_report.json
 [index] upserted_documents=67 deleted_documents=1 upserted_chunks=1281
 [run-all] report=data\processed\pipeline_run_report.json
-PS C:\Users\nikod\Documents\GitHub\airlines-chat-assistant

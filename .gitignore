@@ -18,3 +18,5 @@
 /data/raw/
 /tests/__pycache__
 /src/airline_chatbot.egg-info
+/.idea
+uv.lock

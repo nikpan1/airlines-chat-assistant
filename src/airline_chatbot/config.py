@@ -15,6 +15,8 @@ class Settings:
     chunk_size: int = 1000
     chunk_overlap: int = 150
     top_k: int = 4
+    top_k_retrieval: int = 40
+    top_k_context: int = 5
     score_threshold: float = 0.35
     data_sources_file: str = "data/sources.yaml"
     raw_data_dir: str = "data/raw"
@@ -39,6 +41,8 @@ class Settings:
         chunk_size = _read_int("CHUNK_SIZE", default=1000)
         chunk_overlap = _read_int("CHUNK_OVERLAP", default=150)
         top_k = _read_int("TOP_K", default=4)
+        top_k_retrieval = _read_int("TOP_K_RETRIEVAL", default=max(40, top_k))
+        top_k_context = _read_int("TOP_K_CONTEXT", default=min(5, top_k_retrieval))
         score_threshold = _read_float("SCORE_THRESHOLD", default=0.35)
         ingest_timeout_seconds = _read_int("INGEST_TIMEOUT_SECONDS", default=20)
         ingest_max_retries = _read_int("INGEST_MAX_RETRIES", default=2)
@@ -63,6 +67,12 @@ class Settings:
             raise ValueError("CHUNK_OVERLAP must be smaller than CHUNK_SIZE")
         if top_k <= 0:
             raise ValueError("TOP_K must be greater than 0")
+        if top_k_retrieval <= 0:
+            raise ValueError("TOP_K_RETRIEVAL must be greater than 0")
+        if top_k_context <= 0:
+            raise ValueError("TOP_K_CONTEXT must be greater than 0")
+        if top_k_context > top_k_retrieval:
+            raise ValueError("TOP_K_CONTEXT cannot be greater than TOP_K_RETRIEVAL")
         if ingest_timeout_seconds <= 0:
             raise ValueError("INGEST_TIMEOUT_SECONDS must be greater than 0")
         if ingest_max_retries < 0:
@@ -89,6 +99,8 @@ class Settings:
             chunk_size=chunk_size,
             chunk_overlap=chunk_overlap,
             top_k=top_k,
+            top_k_retrieval=top_k_retrieval,
+            top_k_context=top_k_context,
             score_threshold=score_threshold,
             data_sources_file=os.getenv(
                 "DATA_SOURCES_FILE", "data/sources.yaml"

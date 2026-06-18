@@ -1,88 +1,96 @@
-# airline-chat-assistant
+# Airline Chat Assistant
 
-MVP asystenta czatu lotniczego opartego o Streamlit + OpenAI + RAG (ChromaDB).
+## About
 
-## Quickstart
+Airline Chat Assistant is a RAG-based passenger assistant that answers questions using airline terms and help center content.
 
-1. Utworz `.env` na bazie `.env.example` i ustaw `OPENAI_API_KEY`.
-2. Zainstaluj projekt:
+It solves a practical problem: airline policies are long, fragmented, and hard to search quickly. The app returns both an answer and citations to the source content used.
+
+Supported airlines:
+- Ryanair
+- Wizz Air
+- LOT
+- Lufthansa
+- Enter Air
+- KLM Royal Dutch Airlines
+
+## Installation
+
+1. Configure environment variables and set `OPENAI_API_KEY` in `.env`.
+2. Install dependencies:
 
 ```bash
 pip install -e .
-```
-
-3. Zainstaluj browser Playwright (wymagane dla ingestion):
-
-```bash
 python -m playwright install chromium
 ```
 
-4. (Opcjonalnie) uruchom pipeline danych:
-
-```bash
-python -m airline_chatbot.ingestion.cli run-all --verbose
-```
-
-5. Uruchom aplikacje:
-
-```bash
-streamlit run apps/streamlit_app/app.py
-```
-
-## Zmienne srodowiskowe
-
-- `OPENAI_API_KEY` - wymagane dla OpenAI.
-- `LLM_PROVIDER` - aktualnie: `openai`.
-- `OPENAI_CHAT_MODEL` - domyslnie `gpt-4o-mini`.
-- `OPENAI_EMBEDDING_MODEL` - domyslnie `text-embedding-3-small`.
-- `CHROMA_PERSIST_DIR` - domyslnie `.chroma`.
-- `CHROMA_COLLECTION` - domyslnie `airline_rules`.
-- `CHUNK_SIZE` - domyslnie `1000`.
-- `CHUNK_OVERLAP` - domyslnie `150`.
-- `TOP_K` - domyslnie `4`.
-- `SCORE_THRESHOLD` - domyslnie `0.35`.
-- `DATA_SOURCES_FILE` - domyslnie `data/sources.yaml`.
-- `RAW_DATA_DIR` - domyslnie `data/raw`.
-- `PROCESSED_DATA_DIR` - domyslnie `data/processed`.
-- `INGEST_TIMEOUT_SECONDS` - domyslnie `20`.
-- `INGEST_MAX_RETRIES` - domyslnie `2`.
-- `INGEST_PLAYWRIGHT_TIMEOUT_MS` - domyslnie `45000`.
-- `INGEST_PLAYWRIGHT_HEADLESS` - domyslnie `true`.
-- `INGEST_PLAYWRIGHT_LOCALE` - domyslnie `pl-PL`.
-- `INGEST_PLAYWRIGHT_BROWSER` - domyslnie `chromium`.
-
-## CLI pipeline
-
-- `python -m airline_chatbot.ingestion.cli fetch` - pobieranie i zapis snapshotow surowych.
-- `python -m airline_chatbot.ingestion.cli clean` - czyszczenie i zapis markdown.
-- `python -m airline_chatbot.ingestion.cli index` - chunking + embeddingi + Chroma.
-- `python -m airline_chatbot.ingestion.cli run-all` - fetch + clean + index + raport.
-
-Dostepne flagi dla kazdej komendy:
-
-- `--airline <name>` - filtr po nazwie linii lotniczej.
-- `--dry-run` - symulacja bez zapisu.
-- `--verbose` - szczegolowe logi.
-
-Raporty pipeline po zapisie:
-
-- `data/raw/fetch_report.json` - status per zrodlo (`status`, `error_type`, `http_status`, `final_url`, `content_length`).
-- `data/processed/clean_report.json` - status quality gate i wynik czyszczenia.
-- `data/processed/pipeline_run_report.json` - podsumowanie calego `run-all`.
-
-## Czyszczenie danych
+3. Clean local data (optional, recommended before full refresh):
 
 ```bash
 python scripts/clean_data.py
 ```
 
-Opcje:
-
-- `--dry-run` - pokazuje co zostanie usuniete.
-- `--include-chroma` - usuwa dodatkowo lokalny katalog `.chroma`.
-
-## Testy
+4. Run ingestion:
 
 ```bash
-pytest -q
+python -m airline_chatbot.ingestion.cli run-all --verbose
+```
+
+5. Start the app:
+
+```bash
+python -m streamlit run apps/streamlit_app/app.py
+```
+
+## Technical Concepts
+
+- **Active airline routing** - the system detects the target airline and keeps that context.
+- **Context inheritance from chat history** - short follow-ups reuse the airline from previous turns.
+- **Metadata-filtered retrieval** - retrieval is constrained by `airline_name/airline`.
+- **Airline alias mapping** - different name variants map to canonical airline values.
+- **Query rewriting** - user questions are rewritten into a fuller retrieval query.
+- **Topical query expansion** - difficult topics get additional keyword hints.
+- **Two-level `top_k`** - larger retrieval candidate set, smaller LLM context set.
+- **Heuristic reranking** - candidates are re-sorted by query fit and airline consistency.
+- **Fuzzy token matching** - matching remains robust to encoding and text artifacts.
+- **Prompt guardrails** - strict rule against mixing facts across airlines.
+- **Explicit answer labeling** - responses can include `Applies to airline: X`.
+- **Controlled fallback** - fallback is used only when relevant context is missing.
+- **Used-chunk citations only** - citations are generated from chunks actually used.
+- **Citation deduplication** - duplicate citations are removed by document and section.
+- **Diagnostic logging** - traces airline detection, rewrite, retrieval size, and citation sources.
+- **Quality metrics** - `airline_precision@k`, `fallback_correctness`, `citation_consistency`.
+- **Chat regression tests** - multi-turn and edge-case tests prevent regressions.
+
+## Project Architecture
+
+```mermaid
+flowchart TB
+    subgraph App[Chat application]
+        U[User]
+        UI[Streamlit UI]
+        CS[ChatService]
+        RP[RagPipeline]
+        RET[ChromaRetriever]
+        DB[(ChromaDB)]
+        LLM[OpenAI Chat Model]
+
+        U --> UI --> CS --> RP
+        RP --> RET --> DB
+        RP --> LLM
+        RP --> UI
+        UI --> U
+    end
+
+    subgraph Ingest[Ingestion stage]
+        SRC[data/sources.yaml]
+        FETCH[Fetch: HTML/PDF]
+        CLEAN[Clean + normalize Markdown]
+        CHUNK[Chunking]
+        EMB[Embeddings]
+        INDEX[Index to Chroma]
+
+        SRC --> FETCH --> CLEAN --> CHUNK --> EMB --> INDEX
+        INDEX --> DB
+    end
 ```
