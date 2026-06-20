@@ -56,7 +56,7 @@ class RagPipeline:
         )
         rewritten_query = _rewrite_query(
             normalized_question,
-            normalized_history,
+            [],
             active_airline,
         )
 
