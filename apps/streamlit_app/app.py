@@ -22,9 +22,12 @@ def _render_citations(citations: list[dict[str, Any]]) -> None:
     with st.expander(f"Cytowania ({len(citations)})"):
         for index, citation in enumerate(citations, start=1):
             source = citation.get("source", "unknown")
+            source_url = str(citation.get("source_url", "")).strip()
             score = citation.get("score", "-")
             excerpt = citation.get("excerpt", "")
             st.markdown(f"{index}. **{source}** | score: `{score}`")
+            if source_url:
+                st.markdown(f"Oryginalne zrodlo: [{source_url}]({source_url})")
             if excerpt:
                 st.caption(excerpt)
 

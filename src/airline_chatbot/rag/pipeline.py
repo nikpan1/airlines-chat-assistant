@@ -3,9 +3,9 @@ from __future__ import annotations
 import logging
 import re
 import unicodedata
+from html import unescape
 from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Any
 
 from airline_chatbot.config import Settings
 from airline_chatbot.domain.models import ChatAnswer, RetrievedChunk
@@ -13,6 +13,9 @@ from airline_chatbot.providers.base import LLMProvider
 from airline_chatbot.rag.retriever import ChromaRetriever
 
 FALLBACK_ANSWER = "Nie znalazłem takiej informacji w dostępnych regulaminach"
+GENERIC_AIRLINE_FALLBACK_PREFIX = (
+    "Nie widzę, do jakiej linii lotniczej się odnosisz, więc podaję ogólne zasady."
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -82,13 +85,12 @@ class RagPipeline:
 
         if (
             not valid_chunks
-            and active_airline
             and retrieved_chunks
             and _is_broad_airline_question(rewritten_query)
         ):
             _LOGGER.info(
-                "RAG retrieval: using fallback-to-top chunks for active airline=%s",
-                active_airline,
+                "RAG retrieval: using fallback-to-top chunks mode=%s",
+                "AIRLINE" if active_airline else "GLOBAL",
             )
             valid_chunks = list(retrieved_chunks[: self._settings.top_k_context])
 
@@ -205,12 +207,11 @@ def _chunk_to_citation(
     *,
     section: str,
 ) -> dict[str, str | float]:
-    excerpt = chunk.text.replace("\n", " ").strip()
-    if len(excerpt) > 220:
-        excerpt = f"{excerpt[:220].rstrip()}..."
+    excerpt = _build_citation_excerpt(chunk.text)
 
     citation: dict[str, str | float] = {
         "source": str(chunk.metadata.get("source_file", "unknown")),
+        "source_url": str(chunk.metadata.get("source_url", "")),
         "excerpt": excerpt,
         "score": round(chunk.score, 4),
     }
@@ -354,13 +355,23 @@ def _rerank_chunks(
 
 def _attach_airline_header(answer: str, active_airline: str | None) -> str:
     if not active_airline:
-        return answer
+        cleaned_answer = _strip_leading_airline_header(answer)
+        normalized_answer = _normalize_text(cleaned_answer)
+        normalized_prefix = _normalize_text(GENERIC_AIRLINE_FALLBACK_PREFIX)
+        if normalized_prefix in normalized_answer:
+            return cleaned_answer
+        return f"{GENERIC_AIRLINE_FALLBACK_PREFIX}\n\n{cleaned_answer}"
 
     expected_header = f"Dotyczy linii: {active_airline}"
     normalized_answer = _normalize_text(answer)
     if _normalize_text(expected_header) in normalized_answer:
         return answer
     return f"{expected_header}\n\n{answer}"
+
+
+def _strip_leading_airline_header(answer: str) -> str:
+    stripped = re.sub(r"^\s*Dotyczy linii:\s*[^\n]+\n+\s*", "", answer)
+    return stripped.strip()
 
 
 def _normalize_chat_history(
@@ -385,6 +396,58 @@ def _extract_section_name(chunk_text: str) -> str:
         if stripped.startswith("#"):
             return stripped.lstrip("#").strip()
     return ""
+
+
+def _build_citation_excerpt(chunk_text: str, *, max_chars: int = 280) -> str:
+    text = _sanitize_citation_text(chunk_text)
+    if not text:
+        return ""
+
+    sentences = [
+        item.strip() for item in re.split(r"(?<=[.!?])\s+", text) if item.strip()
+    ]
+    if not sentences:
+        return _truncate_without_cutting_word(text, max_chars=max_chars)
+
+    excerpt_parts: list[str] = []
+    for sentence in sentences:
+        candidate = " ".join([*excerpt_parts, sentence])
+        if len(candidate) <= max_chars:
+            excerpt_parts.append(sentence)
+            continue
+        break
+
+    if excerpt_parts:
+        return " ".join(excerpt_parts)
+
+    return _truncate_without_cutting_word(text, max_chars=max_chars)
+
+
+def _sanitize_citation_text(chunk_text: str) -> str:
+    lines: list[str] = []
+    for raw_line in chunk_text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        line = re.sub(r"^[-*]\s+", "", line)
+        lines.append(line)
+
+    base_text = " ".join(lines) if lines else chunk_text
+    without_html = re.sub(r"<[^>]+>", " ", base_text)
+    without_links = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", without_html)
+    normalized = unescape(without_links)
+    return " ".join(normalized.split())
+
+
+def _truncate_without_cutting_word(text: str, *, max_chars: int) -> str:
+    if len(text) <= max_chars:
+        return text
+
+    truncated = text[:max_chars].rstrip()
+    last_space = truncated.rfind(" ")
+    if last_space > 0:
+        truncated = truncated[:last_space].rstrip()
+    return f"{truncated}..."
 
 
 def _normalize_text(value: str) -> str:

@@ -5,7 +5,11 @@ from typing import Any
 
 from airline_chatbot.config import Settings
 from airline_chatbot.domain.models import RetrievedChunk
-from airline_chatbot.rag.pipeline import FALLBACK_ANSWER, RagPipeline
+from airline_chatbot.rag.pipeline import (
+    FALLBACK_ANSWER,
+    GENERIC_AIRLINE_FALLBACK_PREFIX,
+    RagPipeline,
+)
 
 
 class FakeLLMProvider:
@@ -66,6 +70,7 @@ def test_pipeline_routes_by_airline_and_adds_header() -> None:
                 metadata={
                     "airline_name": "Ryanair",
                     "source_file": "data/processed/ryanair/rules.md",
+                    "source_url": "https://example.com/ryanair/rules",
                     "document_id": "ryanair-rules",
                 },
             ),
@@ -75,6 +80,7 @@ def test_pipeline_routes_by_airline_and_adds_header() -> None:
                 metadata={
                     "airline_name": "Ryanair",
                     "source_file": "data/processed/ryanair/rules.md",
+                    "source_url": "https://example.com/ryanair/rules",
                     "document_id": "ryanair-rules",
                 },
             ),
@@ -93,6 +99,7 @@ def test_pipeline_routes_by_airline_and_adds_header() -> None:
     assert answer.used_chunks_count == 2
     assert len(answer.citations) == 1
     assert answer.citations[0]["source"] == "data/processed/ryanair/rules.md"
+    assert answer.citations[0]["source_url"] == "https://example.com/ryanair/rules"
     assert answer.citations[0]["section"] == "Ciaza"
 
 
@@ -105,6 +112,7 @@ def test_pipeline_inherits_airline_from_history_for_follow_up() -> None:
                 metadata={
                     "airline_name": "Ryanair",
                     "source_file": "data/processed/ryanair/rules.md",
+                    "source_url": "https://example.com/ryanair/rules",
                     "document_id": "ryanair-rules",
                 },
             )
@@ -143,6 +151,7 @@ def test_pipeline_returns_fallback_when_no_valid_chunks_for_active_airline() -> 
                 metadata={
                     "airline_name": "Lufthansa",
                     "source_file": "data/processed/lufthansa/rules.md",
+                    "source_url": "https://example.com/lufthansa/rules",
                     "document_id": "lufthansa-rules",
                 },
             )
@@ -170,6 +179,7 @@ def test_pipeline_uses_top_airline_chunks_when_scores_are_low() -> None:
                 metadata={
                     "airline_name": "Ryanair",
                     "source_file": "data/processed/ryanair/rules.md",
+                    "source_url": "https://example.com/ryanair/rules",
                     "document_id": "ryanair-rules",
                 },
             )
@@ -195,16 +205,111 @@ def test_pipeline_uses_global_mode_without_active_airline() -> None:
                 metadata={
                     "airline_name": "Ryanair",
                     "source_file": "data/processed/ryanair/rules.md",
+                    "source_url": "https://example.com/ryanair/rules",
                     "document_id": "ryanair-rules",
                 },
             )
         ]
     )
-    llm = FakeLLMProvider()
+    llm = FakeLLMProvider(answer="To zależy od przewoźnika i taryfy.")
     pipeline = RagPipeline(
         settings=_make_settings(), llm_provider=llm, retriever=retriever
     )
 
-    pipeline.run("Jaki jest limit bagazu?")
+    answer = pipeline.run("Jaki jest limit bagazu?")
 
     assert retriever.last_airline_name is None
+    assert answer.answer.startswith(GENERIC_AIRLINE_FALLBACK_PREFIX)
+
+
+def test_pipeline_uses_top_global_chunks_when_query_is_broad_and_scores_are_low() -> (
+    None
+):
+    retriever = FakeRetriever(
+        chunks=[
+            RetrievedChunk(
+                text="# Odprawa\nZasady odprawy zaleza od taryfy i lotniska.",
+                score=0.09,
+                metadata={
+                    "airline_name": "Wizz Air",
+                    "source_file": "data/processed/wizzair/checkin.md",
+                    "source_url": "https://example.com/wizz/checkin",
+                    "document_id": "wizz-checkin",
+                },
+            )
+        ]
+    )
+    llm = FakeLLMProvider(answer="Odprawa moze byc online lub lotniskowa.")
+    pipeline = RagPipeline(
+        settings=_make_settings(), llm_provider=llm, retriever=retriever
+    )
+
+    answer = pipeline.run("Jak wygladaja odprawy?")
+
+    assert retriever.last_airline_name is None
+    assert answer.answer.startswith(GENERIC_AIRLINE_FALLBACK_PREFIX)
+    assert answer.answer != FALLBACK_ANSWER
+
+
+def test_pipeline_strips_hallucinated_airline_header_in_global_mode() -> None:
+    retriever = FakeRetriever(
+        chunks=[
+            RetrievedChunk(
+                text="# Odprawa\nSzczegoly zaleza od wybranej taryfy.",
+                score=0.9,
+                metadata={
+                    "airline_name": "Wizz Air",
+                    "source_file": "data/processed/wizzair/checkin.md",
+                    "source_url": "https://example.com/wizz/checkin",
+                    "document_id": "wizz-checkin",
+                },
+            )
+        ]
+    )
+    llm = FakeLLMProvider(
+        answer=(
+            "Dotyczy linii: Wizz Air\n\n"
+            "Odprawy online i lotniskowe moga roznic sie miedzy przewoznikami."
+        )
+    )
+    pipeline = RagPipeline(
+        settings=_make_settings(), llm_provider=llm, retriever=retriever
+    )
+
+    answer = pipeline.run("Jak wygladaja odprawy?")
+
+    assert answer.answer.startswith(GENERIC_AIRLINE_FALLBACK_PREFIX)
+    assert "Dotyczy linii:" not in answer.answer
+
+
+def test_pipeline_citation_excerpt_is_sentence_and_without_html() -> None:
+    retriever = FakeRetriever(
+        chunks=[
+            RetrievedChunk(
+                text=(
+                    "# Bagaz\n"
+                    "<p>Pasazer moze zabrac jedna sztuke bagazu podrecznego.</p>\n"
+                    "<strong>Waga maksymalna to 8 kg.</strong>"
+                ),
+                score=0.9,
+                metadata={
+                    "airline_name": "LOT",
+                    "source_file": "data/processed/lot/rules.md",
+                    "source_url": "https://example.com/lot/rules",
+                    "document_id": "lot-rules",
+                },
+            )
+        ]
+    )
+    llm = FakeLLMProvider(answer="LOT opisuje limity bagazu podrecznego.")
+    pipeline = RagPipeline(
+        settings=_make_settings(), llm_provider=llm, retriever=retriever
+    )
+
+    answer = pipeline.run("Co mowi LOT o bagazu podrecznym?")
+
+    assert answer.citations
+    excerpt = str(answer.citations[0]["excerpt"])
+    assert "<" not in excerpt
+    assert ">" not in excerpt
+    assert excerpt.endswith(".")
